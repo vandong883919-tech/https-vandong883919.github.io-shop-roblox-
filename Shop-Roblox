@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Bán Acc Roblox Uy Tín</title>
+    <!-- Nhúng Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Nhúng CSS trực tiếp -->
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #f8fafc; /* text-slate-50 */
+        }
+        
+        /* Hiệu ứng hover cho thẻ acc */
+        .acc-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .acc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(234, 179, 8, 0.2);
+            border-color: #eab308; /* border-yellow-500 */
+        }
+
+        /* Nút mua ngay hiệu ứng glow */
+        .btn-glow:hover {
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.6);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Thanh điều hướng -->
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 tracking-wider">
+                ROBLOX-SHOP
+            </h1>
+            <nav class="space-x-8 hidden md:flex font-medium">
+                <a href="#" class="text-yellow-400 border-b-2 border-yellow-400 pb-1">Trang Chủ</a>
+                <a href="#" class="text-slate-300 hover:text-yellow-400 transition">Nạp Tiền</a>
+                <a href="#" class="text-slate-300 hover:text-yellow-400 transition">Vòng Quay</a>
+                <a href="#" class="text-slate-300 hover:text-yellow-400 transition">Dịch Vụ</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <span class="bg-slate-900 border border-slate-700 text-slate-300 px-4 py-1.5 rounded-full text-sm font-semibold shadow-inner hidden sm:block">
+                    Số dư: <span class="text-yellow-400">0đ</span>
+                </span>
+                <button class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-4 py-1.5 rounded-lg font-bold text-sm transition btn-glow">
+                    Đăng Nhập
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner chính -->
+    <section class="max-w-7xl mx-auto px-4 mt-8 mb-12 w-full">
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-8 md:p-12 text-center shadow-xl relative overflow-hidden">
+            <!-- Hiệu ứng trang trí -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-500 opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+            
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-white drop-shadow-md">
+                SHOP TÀI KHOẢN ROBLOX SỐ 1
+            </h2>
+            <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-6">
+                Hệ thống mua bán tự động 100%. Acc cực VIP - Giá cực sinh viên. Mua phát chơi ngay, cam kết bảo hành!
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#shop-section" class="bg-yellow-500 text-slate-900 font-bold px-6 py-2.5 rounded-lg hover:bg-yellow-400 transition shadow-lg btn-glow">
+                    Mua Acc Ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Khu vực hiển thị danh sách Acc -->
+    <main id="shop-section" class="max-w-7xl mx-auto px-4 mb-16 flex-grow w-full">
+        <!-- Thanh tiêu đề & Bộ lọc -->
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-8 pb-4 border-b border-slate-800 gap-4">
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-yellow-500 rounded-full inline-block"></span>
+                ACC BLOX FRUITS
+            </h3>
+            
+            <div class="flex items-center space-x-3 w-full sm:w-auto">
+                <span class="text-slate-400 text-sm">Lọc theo giá:</span>
+                <select id="filterPrice" class="bg-slate-800 border border-slate-600 text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition flex-grow sm:flex-grow-0">
+                    <option value="all">Tất cả mệnh giá</option>
+                    <option value="under50">Dưới 50.000đ</option>
+                    <option value="over50">Từ 50.000đ trở lên</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Lưới danh sách sản phẩm (Hiển thị bằng JS) -->
+        <div id="shop-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Loading skeleton (hiển thị tạm trước khi JS load) -->
+            <div class="text-slate-400 text-center col-span-full py-10">
+                Đang tải dữ liệu tài khoản...
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-xl font-bold text-slate-300 mb-2">ROBLOX-SHOP</h2>
+            <p class="text-slate-500 text-sm mb-4">Hoạt động dựa trên nền tảng GitHub Pages - Phiên bản tĩnh</p>
+            <p class="text-slate-600 text-xs">&copy; 2026 Bản quyền thuộc về Bạn.</p>
+        </div>
+    </footer>
+
+    <!-- Nhúng JavaScript trực tiếp -->
+    <script>
+        // --- BƯỚC 1: CHUẨN BỊ DỮ LIỆU (DATABASE ẢO) ---
+        // Bạn có thể thêm/sửa/xóa các acc trong danh sách này
+        const listAcc = [
+            {
+                id: "#ACC-001",
+                title: "Acc Max Level + Dough V2 Full Thức Tỉnh",
+                img: "https://images.squarespace-cdn.com/content/v1/5b3e7bc212b13f17c4bc5138/1684347715781-I39NMBM6CZYVTY6O099B/blox-fruits.jpg", 
+                details: ["Cấp độ: 2550 (Max)", "Trái ác quỷ: Dough V2", "Võ thuật: Godhuman"],
+                price: 125000,
+                tag: "over50"
+            },
+            {
+                id: "#ACC-002",
+                title: "Acc Khởi Đầu Có Trái Light",
+                img: "https://images.squarespace-cdn.com/content/v1/5b3e7bc212b13f17c4bc5138/1684347715781-I39NMBM6CZYVTY6O099B/blox-fruits.jpg",
+                details: ["Cấp độ: 1000+", "Trái ác quỷ: Light", "Beli: 5 Triệu"],
+                price: 30000,
+                tag: "under50"
+            },
+            {
+                id: "#ACC-003",
+                title: "Acc Vip Cursed Dual Katana + Tộc V4",
+                img: "https://images.squarespace-cdn.com/content/v1/5b3e7bc212b13f17c4bc5138/1684347715781-I39NMBM6CZYVTY6O099B/blox-fruits.jpg",
+                details: ["Vũ khí: CDK, Tushita", "Tộc: Rabbit V4", "Trái: Leopard"],
+                price: 250000,
+                tag: "over50"
+            },
+            {
+                id: "#ACC-004",
+                title: "Acc Random Bao Trái Xịn",
+                img: "https://images.squarespace-cdn.com/content/v1/5b3e7bc212b13f17c4bc5138/1684347715781-I39NMBM6CZYVTY6O099B/blox-fruits.jpg",
+                details: ["Cấp độ: Random 1500 - 2550", "Hên xui ra acc xịn", "Tỉ lệ 30% có tộc V4"],
+                price: 49000,
+                tag: "under50"
+            }
+        ];
+
+        // --- BƯỚC 2: HÀM HIỂN THỊ DỮ LIỆU LÊN WEB ---
+        function renderAccs(data) {
+            const container = document.getElementById("shop-container");
+            
+            // Nếu không có data nào (ví dụ lọc không ra)
+            if (data.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-slate-400 py-10 bg-slate-800/50 rounded-lg border border-slate-700">Không tìm thấy tài khoản nào phù hợp với bộ lọc.</div>`;
+                return;
+            }
+
+            container.innerHTML = ""; // Xóa dòng "Đang tải dữ liệu..."
+
+            data.forEach(acc => {
+                // Tạo chuỗi HTML cho phần details (chi tiết)
+                const detailsHtml = acc.details.map(item => `
+                    <li class="flex items-center text-sm text-slate-300">
+                        <svg class="w-3 h-3 text-yellow-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        ${item}
+                    </li>
+                `).join("");
+
+                // Tính toán giá ảo ban đầu (gấp 1.5 lần)
+                const oldPrice = acc.price * 1.5;
+
+                // Cấu trúc HTML của 1 thẻ Acc
+                const card = `
+                    <div class="acc-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden flex flex-col justify-between group">
+                        <!-- Phần hình ảnh & ID -->
+                        <div class="relative">
+                            <img src="${acc.img}" alt="${acc.title}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                            <span class="absolute top-3 left-3 bg-slate-900/90 border border-slate-700 px-2.5 py-1 text-xs font-bold rounded text-yellow-400 shadow">
+                                ${acc.id}
+                            </span>
+                        </div>
+                        
+                        <!-- Phần thông tin -->
+                        <div class="p-5 flex-grow z-10 -mt-8">
+                            <h4 class="font-bold text-base mb-3 text-white line-clamp-2 leading-tight drop-shadow">${acc.title}</h4>
+                            <ul class="space-y-1.5 mb-2 bg-slate-900/50 p-3 rounded-lg border border-slate-700/50">
+                                ${detailsHtml}
+                            </ul>
+                        </div>
+
+                        <!-- Phần Giá & Nút Mua -->
+                        <div class="p-5 pt-3 border-t border-slate-700 flex items-end justify-between mt-auto bg-slate-800">
+                            <div>
+                                <p class="text-xs text-slate-400 line-through mb-0.5">${oldPrice.toLocaleString()}đ</p>
+                                <p class="text-lg font-black text-yellow-400">${acc.price.toLocaleString()}đ</p>
+                            </div>
+                            <button onclick="buyAcc('${acc.id}', ${acc.price})" class="bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-lg transition shadow-lg btn-glow flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                MUA
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // --- BƯỚC 3: XỬ LÝ SỰ KIỆN ---
+        
+        // Logic khi bấm nút Mua
+        function buyAcc(id, price) {
+            // Thay đổi đoạn text alert này thành popup hoặc link chat Admin
+            const isConfirm = confirm(`[Xác nhận mua hàng]\n\nBạn đang chọn mua tài khoản: ${id}\nGiá tiền: ${price.toLocaleString()} VNĐ\n\nClick OK để tiến hành liên hệ Admin giao dịch.`);
+            if(isConfirm) {
+                // Ví dụ: chuyển hướng tới Zalo hoặc Messenger của bạn
+                // window.location.href = "https://zalo.me/sodienthoaicua-ban";
+                alert(`Vui lòng nhắn tin cho Admin mã Acc [${id}] để thanh toán nhé!`);
+            }
+        }
+
+        // Logic bộ lọc giá tiền
+        document.getElementById("filterPrice").addEventListener("change", function(e) {
+            const value = e.target.value;
+            if (value === "all") {
+                renderAccs(listAcc); // Hiển thị tất cả
+            } else {
+                const filtered = listAcc.filter(acc => acc.tag === value); // Lọc theo tag
+                renderAccs(filtered);
+            }
+        });
+
+        // --- KHỞI CHẠY ---
+        // Gọi hàm render lần đầu tiên khi trang load xong
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccs(listAcc);
+        });
+    </script>
+</body>
+</html>
